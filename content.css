@@ -1,0 +1,104 @@
+/* Conteneur racine pour tout ce que l’extension injecte */
+#css-glasses-root, .css-glasses-root {
+  all: initial; /* isolation maximale */
+}
+
+.cssg-hidden { display: none !important; }
+
+/* Overlay principal */
+.cssg-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2147483647; /* au-dessus de tout */
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Couches box-model (semi-transparents) */
+.cssg-layer { position: absolute; box-sizing: content-box; }
+.cssg-margin  { background: rgba(255, 170, 0,   0.05); outline: 2px dashed #8a2be2; }
+.cssg-border  { background: rgba(255, 255, 0,   0.05); outline: 2px dashed #8a2be2;}
+.cssg-padding { background: rgba(80,  200, 120, 0.05); outline: 2px dashed #8a2be2;}
+.cssg-content { background: rgba(0,   120, 255, 0.05); outline: 2px dashed #8a2be2;}
+
+/* Info-badge */
+.cssg-badge {
+  position: fixed;
+  pointer-events: none;
+  top: 8px;
+  left: 8px;
+  padding: 6px 10px;
+  background: rgba(30, 30, 46, 0.9);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  max-width: min(560px, calc(100vw - 16px));
+  white-space: pre-wrap;
+  line-height: 1.35;
+  z-index: 9999999;
+}
+
+/* Panneau des règles */
+.cssg-rules {
+  position: fixed;
+  right: 8px;
+  top: 8px;
+  width: min(420px, 45vw);
+  max-height: 70vh;
+  overflow: auto;
+  background: rgba(255,255,255,0.96);
+  color: #111;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+  padding: 8px 10px;
+  z-index: 2147483647;
+}
+.cssg-rules h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; }
+.cssg-rule { border-top: 1px dashed #ccc; padding: 6px 0; }
+.cssg-rule .meta { color: #666; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.cssg-decl { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.cssg-help {
+  position: fixed; bottom: 8px; right: 8px;
+  background: rgba(0,0,0,0.75); color: #fff; padding: 6px 8px;
+  border-radius: 6px; font-size: 11px; z-index: 2147483647;
+}
+.cssg-help kbd { background: #333; border-radius: 4px; padding: 1px 4px; }
+
+/* Pinned overlays: surbrillance visible en continu */
+.cssg-overlay--pinned .cssg-margin {
+  outline: 2px solid #8a2be2;           /* violet soutenu */
+  box-shadow:
+    0 0 0 2px rgba(138, 43, 226, 0.6) inset,
+    0 0 0 2px rgba(138, 43, 226, 0.6);   /* double halo */
+  animation: cssgPulse 1.6s ease-in-out infinite;
+}
+
+/* Optionnel : accentuer le contenu pour le pin */
+.cssg-overlay--pinned .cssg-content {
+  background: rgba(0, 120, 255, 0.18);   /* un peu plus lisible pour le pin */
+}
+
+/* Animation de pulsation douce */
+@keyframes cssgPulse {
+  0%   { box-shadow: 0 0 0 2px rgba(138,43,226,0.7), 0 0 0 2px rgba(138,43,226,0.7) inset; }
+  50%  { box-shadow: 0 0 0 8px rgba(138,43,226,0.0), 0 0 0 2px rgba(138,43,226,0.7) inset; }
+  100% { box-shadow: 0 0 0 2px rgba(138,43,226,0.7), 0 0 0 2px rgba(138,43,226,0.7) inset; }
+}
+
+.cssg-pin-badge {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 20px;
+  background: #8a2be2;
+  color: #fff;
+  font: 12px/20px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  pointer-events: none;
+}

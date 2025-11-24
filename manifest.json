@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "CSS Glasses",
+  "description": "Affiche en permanence le box-model et les règles CSS sur la page.",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon64.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Activer / désactiver CSS Glasses"
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-extension": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X"
+      },
+      "description": "Activer / désactiver dans l’onglet"
+    },
+    "toggle-pick-mode": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+C"
+      },
+      "description": "Basculer en mode sélection"
+    }
+  }
+}
